@@ -166,6 +166,8 @@ sup{font-size:.55em;color:var(--mut)}
 
 .results{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);
   border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-block:clamp(26px,4vw,44px)}
+.case__banner:has(+.results){margin-bottom:clamp(14px,1.8vw,22px)}
+.case__banner+.results{margin:0 0 clamp(18px,2.4vw,28px)}
 .res{flex:1 1 180px;background:var(--card);padding:clamp(16px,2vw,24px);display:flex;flex-direction:column;justify-content:flex-start;gap:8px}
 .res--tick{justify-content:center}
 .results:has(.res--tick) .res:not(.res--tick) .res__n{font-size:clamp(1.4rem,.9rem + 1vw,1.65rem);white-space:nowrap}
