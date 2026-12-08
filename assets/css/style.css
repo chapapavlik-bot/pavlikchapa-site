@@ -170,6 +170,12 @@ sup{font-size:.55em;color:var(--mut)}
 .case__banner+.results{margin:0 0 clamp(18px,2.4vw,28px)}
 .res{flex:1 1 180px;background:var(--card);padding:clamp(16px,2vw,24px);display:flex;flex-direction:column;justify-content:flex-start;gap:8px}
 .res--tick{justify-content:center}
+@media (min-width:1280px){
+  .results--fit .res{flex:1 1 auto;padding-inline:16px}
+  .results--fit .res__l{white-space:nowrap}
+  .results--fit .res--tick .res__n{max-width:10.5em}
+  .results--fit .res--tick{flex:0 0 auto}
+}
 .results:has(.res--tick) .res:not(.res--tick) .res__n{font-size:clamp(1.4rem,.9rem + 1vw,1.65rem);white-space:nowrap}
 .res__n{font:700 clamp(1.5rem,1.05rem + 1.9vw,2.5rem)/1 var(--f-d);letter-spacing:-.03em;color:var(--acc)}
 .res--tick .res__n{font:600 1.05rem/1.35 var(--f-b);color:var(--text);padding-left:26px;position:relative}
