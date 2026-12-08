@@ -7,7 +7,7 @@
   };
 
   /* ── появление блоков ───────────────────────── */
-  var sel = '.hero__text, .hero__media, .stat, .cc, .case__head, .case__banner, .panel, .res, .metric, .chan, .gal__row, .org, .bars, .step, .chips li, .clist li, .verdict';
+  var sel = '.hero__text, .hero__media, .stat, .case__head, .case__banner, .panel, .res, .metric, .chan, .gal__row, .org, .bars, .step, .chips li, .clist li, .verdict';
   var items = [].slice.call(document.querySelectorAll(sel));
   items.forEach(function (el) { el.classList.add('reveal'); });
 

@@ -45,7 +45,7 @@ ul,ol[role="list"]{list-style:none;padding:0}
 .wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--pad)}
 html{scroll-behavior:smooth}
 /* якоря не прячутся под липкую шапку */
-#cases,#breakdowns,#how,#tools,#contacts,.case,.verdict{scroll-margin-top:calc(clamp(58px,7vw,70px) + 18px)}
+#cases,#how,#tools,#contacts,.case,.verdict{scroll-margin-top:calc(clamp(58px,7vw,70px) + 18px)}
 .skip{position:absolute;left:-9999px;top:0;z-index:60;background:var(--acc);color:#0e0e0e;padding:10px 16px;font-weight:600}
 .skip:focus{left:8px;top:8px}
 sup{font-size:.55em;color:var(--mut)}
@@ -127,26 +127,10 @@ sup{font-size:.55em;color:var(--mut)}
 /* ── секции ──────────────────────────────────── */
 .sec{padding-block:clamp(44px,5.5vw,80px)}
 .sec--tight{padding-block:clamp(36px,4vw,56px)}
-.sec--cases{padding-top:0}
 .sec__head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 24px;margin-bottom:clamp(24px,4vw,44px)}
 .sec__note{color:var(--mut);font-size:.95rem}
 
 /* ── карточки кейсов ─────────────────────────── */
-.cases{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(12px,1.6vw,20px)}
-.cc{grid-column:span 6;background:var(--card);border:1px solid var(--line);border-radius:var(--r);
-  padding:clamp(18px,2.6vw,30px);display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden;
-  transition:border-color .2s ease,transform .2s ease,background-color .2s ease}
-.cc--a{grid-column:span 7}.cc--b{grid-column:span 5}
-.cc--c{grid-column:span 5}.cc--d{grid-column:span 7}
-.cc:hover{border-color:rgba(255,216,61,.55);transform:translateY(-3px)}
-.cc::after{content:"";position:absolute;right:-40px;bottom:-40px;width:120px;height:120px;border-radius:50%;
-  background:rgba(255,216,61,.07);opacity:0;transition:opacity .25s ease}
-.cc:hover::after{opacity:1}
-.cc__num{font:800 .8rem/1 var(--f-d);color:var(--acc);letter-spacing:.1em}
-.cc__title{font:600 clamp(1rem,.92rem + .4vw,1.28rem)/1.25 var(--f-b);margin-top:4px}
-.cc__big{font:700 clamp(1.5rem,1rem + 2.4vw,2.7rem)/1.05 var(--f-d);letter-spacing:-.03em;
-  display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:18px}
-.cc__cap{color:var(--mut);font-size:.86rem}
 
 /* стрелка «было → стало», рисуется CSS, глиф не нужен */
 .arr{flex:none;width:clamp(22px,3vw,40px);height:2px;background:var(--line2);position:relative;top:-.12em;margin-inline:2px}
@@ -157,6 +141,8 @@ sup{font-size:.55em;color:var(--mut)}
 
 /* ── разбор кейса ────────────────────────────── */
 .case{padding-block:clamp(48px,7vw,96px);border-top:1px solid var(--line)}
+#cases{padding-top:0}
+#case-01{padding-top:0;border-top:0}
 .case__head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(14px,3vw,32px);align-items:start;margin-bottom:clamp(22px,3vw,36px)}
 .case__num{font:800 clamp(2.4rem,1.6rem + 4vw,5rem)/.85 var(--f-d);color:#7d6c28;
   letter-spacing:-.04em}
@@ -362,7 +348,6 @@ html.js .reveal.is-in{opacity:1;transform:none}
 
 /* ── адаптив ─────────────────────────────────── */
 @media (max-width:1023px){
-  .cc,.cc--a,.cc--b,.cc--c,.cc--d{grid-column:span 6}
   .metric{gap:18px}
   .contacts__grid{grid-template-columns:1fr}
   .shots--four{grid-template-columns:repeat(2,1fr)}
@@ -387,7 +372,6 @@ html.js .reveal.is-in{opacity:1;transform:none}
   .stats{grid-template-columns:1fr;gap:1px;margin-top:28px}
   .stat{padding:14px 16px}
   .stat__cap{margin-top:6px}
-  .cc,.cc--a,.cc--b,.cc--c,.cc--d{grid-column:span 12}
   .two{grid-template-columns:1fr}
   .res{flex-basis:40%}
   .res--tick{flex-basis:100%}
@@ -424,5 +408,5 @@ html.js .reveal.is-in{opacity:1;transform:none}
   html{scroll-behavior:auto}
   *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   html.js .reveal{opacity:1;transform:none}
-  .btn:hover,.cc:hover{transform:none}
+  .btn:hover{transform:none}
 }
