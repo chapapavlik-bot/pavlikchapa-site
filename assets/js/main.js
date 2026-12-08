@@ -139,7 +139,7 @@
     lbImg.src = link.getAttribute('href');
     lbImg.alt = img ? img.alt : '';
     var cap = link.closest('.shot').querySelector('figcaption');
-    lbCap.textContent = (img && img.alt ? img.alt + ' — ' : '') + (cap ? cap.textContent : '');
+    lbCap.textContent = [img && img.alt, cap && cap.textContent].filter(Boolean).join(' — ');
     lbCount.textContent = (idx + 1) + ' / ' + group.length;
     var many = group.length > 1;
     btnP.hidden = btnN.hidden = !many;

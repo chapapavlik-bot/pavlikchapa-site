@@ -274,14 +274,16 @@ sup{font-size:.55em;color:var(--mut)}
 .ba--compact .arr--big{width:20px}
 .ba--compact .metric:has(.metric__fig~.metric__fig){grid-template-columns:1fr 1fr}
 .ba--compact .metric:has(.metric__fig~.metric__fig) .shots{grid-column:1/-1}
-.ba--compact .shots{gap:10px;max-width:500px}
+.ba--compact .shots{gap:8px}
 .ba--compact .shots--one{max-width:200px}
-.ba--compact .shot{padding:6px}
+.ba--compact .shot{padding:0;overflow:hidden}
+.ba--compact .shot__link,.ba--compact .shot img{border-radius:0}
 .plat .metric{border-top:0;padding-block:14px 0}
 @media (min-width:900px){
-  .ba--compact .plat{display:flex;flex-wrap:wrap;column-gap:32px;align-items:flex-start}
+  .ba--compact .plat{display:flex;flex-wrap:wrap;column-gap:24px;align-items:flex-start}
   .ba--compact .plat__t{flex:0 0 100%}
   .ba--compact .plat>.metric{flex:1 1 320px;min-width:0}
+  .ba--compact .plat--half>.metric{flex:0 1 calc(50% - 12px)}
   /* все плитки внутри площадки одного размера */
   .plat[style*="--ar"] .shot__link{aspect-ratio:var(--ar);display:flex;align-items:center;justify-content:center;background:var(--shot-bg,transparent)}
   .plat[style*="--ar"] .shot__link img{width:100%;height:100%;object-fit:contain}
