@@ -84,7 +84,7 @@ sup{font-size:.55em;color:var(--mut)}
 .hdr__cta{padding:11px 16px;font-size:.88rem}
 
 /* ── первый экран ─────────────────────────────── */
-.hero{padding:clamp(28px,3.4vw,52px) 0 clamp(48px,6vw,80px);position:relative}
+.hero{padding:clamp(28px,3.4vw,52px) 0 clamp(26px,3.2vw,46px);position:relative}
 .hero__grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(20px,4vw,56px);align-items:center}
 .hero__btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .hero__media{position:relative}
