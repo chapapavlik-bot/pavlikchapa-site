@@ -52,40 +52,6 @@
     nums.forEach(function (el) { io2.observe(el); });
   }
 
-  /* ── вкладки площадок ───────────────────────── */
-  [].slice.call(document.querySelectorAll('[data-tabs]')).forEach(function (box) {
-    var tabs = [].slice.call(box.querySelectorAll('[role="tab"]'));
-    var panels = [].slice.call(box.querySelectorAll('[role="tabpanel"]'));
-
-    function show(i, moveFocus) {
-      tabs.forEach(function (t, k) {
-        var on = k === i;
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
-        t.tabIndex = on ? 0 : -1;
-      });
-      panels.forEach(function (p, k) {
-        var on = k === i;
-        p.classList.toggle('is-active', on);
-        if (on) { p.removeAttribute('hidden'); } else { p.setAttribute('hidden', ''); }
-      });
-      if (moveFocus) { tabs[i].focus(); }
-    }
-
-    tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { show(i, false); });
-      t.addEventListener('keydown', function (ev) {
-        var k = ev.key, n = tabs.length, next = null;
-        if (k === 'ArrowRight') { next = (i + 1) % n; }
-        else if (k === 'ArrowLeft') { next = (i - 1 + n) % n; }
-        else if (k === 'Home') { next = 0; }
-        else if (k === 'End') { next = n - 1; }
-        if (next !== null) { ev.preventDefault(); show(next, true); }
-      });
-    });
-    show(0, false);
-    box.classList.add('is-ready');
-  });
-
   /* ── кнопка «наверх» ────────────────────────── */
   var toTop = document.getElementById('toTop');
   if (toTop) {
@@ -124,7 +90,7 @@
   var group = [], idx = 0, lastFocus = null;
 
   function scopeOf(link) {
-    var panel = link.closest('.tabpanel');
+    var panel = link.closest('.plat');
     if (panel) { return panel; }
     return link.closest('.gal') || link.closest('.case') || document;
   }

@@ -179,12 +179,10 @@ sup{font-size:.55em;color:var(--mut)}
 .ba{margin-top:clamp(30px,4vw,48px)}
 .ba__t{font:700 clamp(1.15rem,1rem + .8vw,1.6rem)/1.2 var(--f-d);margin-bottom:6px}
 .ba__sub{color:var(--mut);font-size:.86rem;margin-bottom:20px;max-width:60ch}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
-.tab{font:500 .9rem/1 var(--f-b);color:var(--mut);background:transparent;border:1px solid var(--line);
-  border-radius:999px;padding:10px 18px;cursor:pointer;transition:color .18s ease,border-color .18s ease,background-color .18s ease}
-.tab:hover{color:var(--text);border-color:var(--line2)}
-.tab[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:#0e0e0e;font-weight:600}
-.tabpanel{padding-top:6px}
+.plat{margin-top:clamp(22px,2.8vw,32px);padding-top:clamp(18px,2.2vw,24px);border-top:1px solid var(--line2)}
+.ba__t+.plat{margin-top:14px}
+.plat__t{grid-column:1/-1;margin:0;font:700 1.15rem/1.2 var(--f-d);color:var(--acc)}
+.plat__t sup{font-size:.6em}
 .metric{display:grid;gap:clamp(16px,2.4vw,26px);padding-block:clamp(24px,3.4vw,40px);border-top:1px dashed var(--line)}
 .metric__fig{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px clamp(16px,3vw,40px)}
 .metric__name{color:var(--mut);font-size:.92rem;flex:1 1 190px;min-width:0}
@@ -268,13 +266,17 @@ sup{font-size:.55em;color:var(--mut)}
 .ba--compact .arr--big{width:20px}
 .ba--compact .metric:has(.metric__fig~.metric__fig){grid-template-columns:1fr 1fr}
 .ba--compact .metric:has(.metric__fig~.metric__fig) .shots{grid-column:1/-1}
-.ba--compact .shots{gap:10px;max-width:560px}
+.ba--compact .shots{gap:10px;max-width:500px}
+.ba--compact .shots--one{max-width:200px}
 .ba--compact .shot{padding:6px}
+.plat .metric{border-top:0;padding-block:14px 0}
 @media (min-width:900px){
-  .ba--compact .tabpanel{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));column-gap:32px;align-items:start}
-  /* все плитки внутри вкладки одного размера */
-  .tabpanel[style*="--ar"] .shot__link{aspect-ratio:var(--ar);display:flex;align-items:center;justify-content:center;background:var(--shot-bg,transparent)}
-  .tabpanel[style*="--ar"] .shot__link img{width:100%;height:100%;object-fit:contain}
+  .ba--compact .plat{display:flex;flex-wrap:wrap;column-gap:32px;align-items:flex-start}
+  .ba--compact .plat__t{flex:0 0 100%}
+  .ba--compact .plat>.metric{flex:1 1 320px;min-width:0}
+  /* все плитки внутри площадки одного размера */
+  .plat[style*="--ar"] .shot__link{aspect-ratio:var(--ar);display:flex;align-items:center;justify-content:center;background:var(--shot-bg,transparent)}
+  .plat[style*="--ar"] .shot__link img{width:100%;height:100%;object-fit:contain}
   .gal{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
   .gal__t{grid-column:1/-1}
   .gal__row{grid-template-columns:1fr;gap:8px;align-content:start;padding-block:0}
@@ -341,9 +343,6 @@ body.lb-open{overflow:hidden}
 /* ── анимация появления ──────────────────────── */
 html.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
 html.js .reveal.is-in{opacity:1;transform:none}
-[data-tabs].is-ready .tabpanel:not(.is-active){display:none}
-[data-tabs]:not(.is-ready) [role="tablist"]{display:none}
-[data-tabs]:not(.is-ready) .tabpanel::before{content:attr(data-name);display:block;margin-top:24px;font:700 1.1rem/1.2 var(--f-d);color:var(--acc)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ── адаптив ─────────────────────────────────── */
